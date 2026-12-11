@@ -215,6 +215,7 @@
   .foot .in{max-width:720px; margin:0 auto}
   .foot b{color:var(--t3); display:block; margin:0 0 6px}
   .foot .fl{margin:0 0 16px; padding-left:18px} .foot .fl li{margin-bottom:4px}
+  .foot .fl.gongli{list-style:none; padding-left:0} .foot .fl.gongli li{position:relative; padding-left:17px} .foot .fl.gongli li::before{content:"\203b"; position:absolute; left:0}
 
   .stick{position:fixed; left:0; right:0; bottom:0; z-index:25; padding:12px 20px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(rgba(255,255,255,0), rgba(255,255,255,.95) 40%); transform:translateY(120%); transition:transform .35s}
   .stick.show{transform:none}
@@ -477,11 +478,13 @@ function dcToast(msg){var t=document.getElementById('dcToast');if(!t){t=document
 
   <footer class="foot">
     <div class="in">
-      <div class="legal" style="margin-bottom:24px;padding-bottom:22px;border-bottom:1px solid var(--g3);color:var(--t3);font-size:11pt;line-height:1.6">
+      <div class="legal" style="margin-bottom:24px;padding-bottom:22px;border-bottom:1px solid var(--g3);color:var(--t2);font-size:11pt;line-height:1.6">
+        <b style="display:block;margin:0 0 12px;font-weight:800;color:var(--t2)">[유의사항]</b>
         <p style="margin:0 0 9px">※ 투자자는 퇴직연금에 대하여 한국투자증권으로부터 충분한 설명을 받을 권리가 있으며, 가입 전 상품설명서 및 약관을 반드시 읽어보시기 바랍니다.</p>
         <p style="margin:0 0 9px">※ 이 퇴직연금은 예금자보호법에 따라 예금보호 대상 금융상품으로 운용되는 적립금에 대하여 다른 보호상품과는 별도로 1인당 1억원까지(운용되는 금융상품 판매회사별 보호상품 합산) 보호됩니다.</p>
         <p style="margin:0 0 9px">※ 퇴직연금 계약기간 만료 전 중도해지하거나 계약기간 종료 후 연금 이외의 형태로 수령하는 경우 세액공제 받은 납입원금 및 수익에 대해 기타소득세(16.5%) 세율이 부과될 수 있습니다.</p>
-        <p style="margin:0">※ DC 계좌 수수료는 사용자가 부담하여 가입자는 발생하지 않습니다.</p>
+        <p style="margin:0 0 14px">※ DC 계좌 수수료는 사용자가 부담하여 가입자는 발생하지 않습니다.</p>
+        <p style="margin:0;color:var(--t2);font-weight:600">* 한국투자증권 준법감시인 심사필 제2026-2578호(2026-12-10~2029-12-09)</p>
       </div>
       <b>가정 근거</b>
       <ul class="fl">
@@ -493,14 +496,14 @@ function dcToast(msg){var t=document.getElementById('dcToast');if(!t){t=document
         <li>연금은 만 55세 이후 IRP에서 매년 같은 금액으로 받는다고 가정. 실제 수령 1~10년차 70%, 11~20년차 60%, 21년차~ 50%만 과세(소득세법 제129조)</li>
       </ul>
       <b>유의사항</b>
-      <ol class="fl">
+      <ul class="fl gongli">
         <li>이 결과는 입력값과 가정에 따른 참고용 모의계산으로 법적 효력이 없으며, 실제 세액은 개인 상황과 법령 개정에 따라 달라질 수 있습니다.</li>
         <li>세법, 4대보험 요율, 퇴직연금 제도는 개정될 수 있으며, 해당 결과는 2026년 현행 법령을 기준으로 합니다.</li>
         <li>연금 수령 시 세금은 수령 시작 시기(만 55세 이후), 수령 기간과 금액, 연금수령한도 등에 따라 달라질 수 있습니다.</li>
         <li>2025년 말 DC 적립금·DB 퇴직금은 추정치로 계산했습니다. 실제 금액과 다르면 퇴직소득세와 절세효과가 달라질 수 있습니다.</li>
         <li>퇴직연금 실적배당형 상품은 원금 손실이 발생할 수 있습니다.</li>
         <li>이 페이지는 입력하거나 고른 내용을 저장하지 않습니다.</li>
-      </ol>
+      </ul>
     </div>
   </footer>
 </div>
