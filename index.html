@@ -125,6 +125,10 @@
   @keyframes float{0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)}}
   .lp-hero .btn{position:relative; margin-top:30px}
   .lp-hero small{position:relative; display:block; margin-top:16px; font-size:12px; color:#6B7684}
+  .scrollhint{position:absolute; left:50%; bottom:20px; transform:translateX(-50%); z-index:6; background:none; border:none; cursor:pointer; font-family:inherit; display:flex; flex-direction:column; align-items:center; gap:5px; color:#9DB4D6; animation:hintbob 1.8s ease-in-out infinite; transition:opacity .4s}
+  .scrollhint span{font-size:11px; font-weight:600}
+  .scrollhint svg{width:26px; height:26px; display:block}
+  @keyframes hintbob{0%,100%{transform:translate(-50%,0)} 50%{transform:translate(-50%,7px)}}
   .btn{display:inline-block; border:none; background:var(--blue); color:#fff; font-family:inherit; font-weight:700; font-size:17px; padding:17px 28px; border-radius:16px; cursor:pointer; box-shadow:0 10px 24px rgba(49,130,246,.35)}
   .btn:active{transform:scale(.97)}
   .btn.light{background:#fff; color:var(--t1); box-shadow:none}
@@ -307,7 +311,9 @@
     <img class="b-hero" alt="탐정 곰돌이">
     <button class="btn rev d3" onclick="openGame()">1분 만에 절세효과 알아보기</button>
     <small>금액은 모두 예시이며 실제 세금은 개인 상황에 따라 달라요</small>
+    <button class="scrollhint" id="scrollhint" type="button" onclick="window.scrollBy({top:Math.round(window.innerHeight*0.88),behavior:'smooth'})" aria-label="아래로 스크롤"><span>아래로 스크롤</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5l7 7 7-7"/></svg></button>
   </section>
+  <script>addEventListener('scroll',function(){var h=document.getElementById('scrollhint');if(h)h.style.opacity=scrollY>40?'0':'1';},{passive:true});</script>
 
   <section class="sec gray">
     <div class="in">
