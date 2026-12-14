@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경성DC 상담 가이드</title>
+<meta name="claude:search" content="경영성과급 DC 상담 가이드입니다. 법인 이름을 검색해 현대차, 기아, HD현대 계열사 중 하나를 고르면 가능한 제도, 제도·연금사 선택 기간, DC 사업자 이전 시기가 맨 위에 나오고, 적립 기준, 신청 방법, 핫라인, 알아둘 점, 상담 포인트, 주의사항이 모든 법인에 같은 순서로 정리됩니다. HD현대 계열사는 근속연수를 넣으면 적립비율이 계산됩니다. 그 아래 고객 케이스 네 가지별 상담 순서와 법인별 포인트가 나오고, 오른쪽 위 버튼으로 자주 묻는 질문을 검색해 볼 수 있고, 맨 아래 상담카드에 고객 정보와 관심 주제를 체크해 저장하면 누적 목록에 쌓이고 엑셀로 받을 수 있습니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* palette follows the 경영성과급 DC 납입 시뮬레이터 page (navy #012F87, #001F5C, grays, red, gold), no greens
+   VOICE: 상담 직전에 빠르게 훑는 실무 가이드, 여백 넉넉하고 군더더기 없이
+   IDEA: 법인별로 같은 양식으로 정리된 파일철 한 장
+   PICTURE: 검색해서 고른 법인의 핵심 3가지가 큰 숫자 카드로 맨 위에 서는 것
+   COLOUR and TYPE: 한투 네이비 #012F87, 진남색 #001F5C, 연청 #E9EEF8, 강조 금색, 주의만 빨강 / Noto Sans KR
+   LAYOUT: 네이비 머리띠 + 검색 → 핵심 3카드 → 같은 항목 표 → 케이스 4개 → 단계별 가이드 → 순서 비교 → 공통 멘트 */
+:root{color-scheme:light dark;--bg:light-dark(#F9FAFB,#0B1424);--card:light-dark(#FFFFFF,#141E31);--ink:light-dark(#191F28,#EEF1F5);--sub:light-dark(#4E5968,#A4ADBB);--line:light-dark(#E5E8EB,#26324A);--navy:#012F87;--blue:light-dark(#012F87,#8FB0EA);--accent:light-dark(#012F87,#6F95DE);--sky:light-dark(#E9EEF8,#18284A);--warn:light-dark(#F04452,#FF8A94);--warnbg:light-dark(#FFEEEE,#3A1E24);--gold:#FFB331}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.logobar{background:#fff;border-bottom:1px solid #E5E8EB}
+.logobar .wrap{display:flex;align-items:center;min-height:56px}
+.logobar img{height:30px;width:auto;display:block}
+.top{background:radial-gradient(120% 140% at 50% 0%,#00327A 0%,#001F5C 55%,#001A4D 100%);color:#fff;padding:28px 0 32px}
+.top .wrap{position:relative}
+.topbtns{position:absolute;right:max(4vw,16px);top:0;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.faqbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #FFFFFF;background:transparent;color:#FFFFFF;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px}
+.faqbtn:hover{background:rgba(255,255,255,.1)}
+@media(max-width:560px){.topbtns{position:static;flex-direction:row;flex-wrap:wrap;margin-bottom:14px}}
+.simbtn{text-decoration:none;background:#FFFFFF;color:#012F87;border-color:#FFFFFF}
+.simbtn:hover{background:#E9EEF8}
+.ov{position:fixed;inset:0;background:rgba(10,20,40,.45);display:none;z-index:20}
+.ov.open{display:block}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:var(--bg);overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.2);padding:24px max(3vw,18px) 40px}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.dhead h2{font-size:24px}
+.x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.fq{width:100%;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:16px;margin-bottom:8px}
+.fgrp{font-size:14px;color:var(--blue);font-weight:700;margin:18px 0 8px}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:0 16px}
+.faq summary{min-height:54px;display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary b{flex:none;color:var(--accent)}
+.faq .a{padding:0 0 14px 30px}
+.faq .a p{margin:0}
+.faq .hl{color:var(--blue);font-weight:700}
+.faq .note{margin-top:8px;font-size:14px;color:var(--sub)}
+
+.top h1{font-size:clamp(26px,3.4vw,36px);font-weight:900}
+.top p{color:#B9C4DA;margin:6px 0 18px}
+.search{position:relative;max-width:560px}
+.search input{width:100%;min-height:54px;border-radius:12px;border:0;padding:0 16px 0 48px;font-size:17px;background:#FFFFFF;color:#191F28}
+.search svg{position:absolute;left:16px;top:17px}
+.list{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;max-height:236px;overflow:auto}
+.co{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #567DB6;background:transparent;color:#FFFFFF;cursor:pointer;font-size:15px}
+.co small{color:#B9C4DA;margin-left:6px;font-size:12px}
+.co[aria-pressed=true]{background:#FFFFFF;color:#012F87;border-color:#FFFFFF;font-weight:700}
+.co[aria-pressed=true] small{color:#4E5968}
+.none{color:#B9C4DA;margin:4px 0 0}
+</style>
+<div class="logobar"><div class="wrap"><img src="data:image/png;base64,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" alt="한국투자증권 trueFriend"></div></div>
+<header class="top"><div class="wrap">
+<div class="topbtns"><button type="button" class="faqbtn" id="faqOpen" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.8 2.5c-.8.4-1.2 1-1.2 1.9v.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.3" fill="currentColor"/></svg>자주 묻는 질문</button><a class="faqbtn simbtn" href="https://idyllic-moxie-196922.netlify.app/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>절세 시뮬레이션</a></div>
+<h1>경성DC 상담 가이드</h1>
+<p>상담할 법인 이름을 검색해서 결과를 누르세요.</p>
+<div class="search"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#4E5968" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="#4E5968" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="법인 이름 검색 (예: 중공업, 기아, 일렉트릭)" aria-label="법인 검색" autocomplete="off"></div>
+<div class="list" id="list" role="group" aria-label="법인 목록"></div>
+</div></header>
+<div class="ov" id="ov"><div class="drawer" role="dialog" aria-modal="true" aria-labelledby="faqT"><div class="dhead"><h2 id="faqT">자주 묻는 질문</h2><button type="button" class="x" id="faqClose" aria-label="닫기">×</button></div><input class="fq" id="fq" type="search" placeholder="질문 검색 (예: 신청, 적립, 연말정산, 취소)" aria-label="질문 검색"><div id="faqList"></div></div></div>
+
+<style>
+.co-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
+.co-head h2{font-size:clamp(24px,3vw,32px)}
+.co-head span{color:var(--sub);font-size:15px}
+.key{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:14px}
+.k{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:14px;padding:18px 20px}
+.k small{display:block;color:var(--sub);font-size:14px;margin-bottom:6px}
+.k b{display:block;font-size:clamp(19px,2vw,23px);line-height:1.35;color:var(--ink)}
+.k p{margin:6px 0 0;color:var(--sub);font-size:14px;line-height:1.5}
+.rows{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 22px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row>h3{font-size:15px;color:var(--blue);padding-top:2px}
+.row ul{margin:0;padding-left:18px}
+.row li+li{margin-top:6px}
+.row p{margin:0}
+.row.warn{background:var(--warnbg)}
+.row.warn>h3{color:var(--warn)}
+.muted{color:var(--sub)}
+.src{color:var(--sub);font-size:13px;margin:10px 2px 0}
+.calc{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+.calc label{display:flex;align-items:center;gap:8px;color:var(--sub);font-size:15px}
+.calc input{width:96px;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:17px}
+.rate{background:var(--navy);color:#fff;border-radius:10px;padding:8px 16px;font-weight:700}
+.rate b{font-size:22px;font-weight:900;margin-left:6px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:999px;padding:4px 12px;background:var(--sky);font-size:15px;white-space:nowrap}
+.chip b{color:var(--blue)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:24px;margin-top:28px;color:var(--sub)}
+@media(max-width:760px){.key{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="wrap" id="info" aria-live="polite"></section>
+
+<style>
+.gtitle{margin:44px 0 6px;font-size:clamp(22px,2.6vw,28px)}
+.gsub{color:var(--sub);margin:0 0 14px}
+.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.case{text-align:left;min-height:92px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.case small{color:var(--blue);font-weight:700;font-size:13px}
+.case b{font-size:17px;line-height:1.35}
+.case span{color:var(--sub);font-size:14px}
+.case[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.case[aria-pressed=true] small,.case[aria-pressed=true] span{color:#B9C4DA}
+.case.na{background:light-dark(#F2F4F6,#1E283A);border-color:light-dark(#E5E8EB,#2E3A52);color:var(--sub)}
+.case.na small{color:var(--sub)}
+.case.na b{color:var(--sub)}
+.case.na span{display:inline-block;align-self:flex-start;margin-top:4px;padding:2px 10px;border-radius:6px;background:var(--warn);color:#fff;font-weight:700;font-size:13px}
+.case.na[aria-pressed=true]{background:light-dark(#8B95A1,#3A465C);border-color:light-dark(#8B95A1,#3A465C);color:#fff}
+.case.na[aria-pressed=true] b,.case.na[aria-pressed=true] small{color:#fff}
+@media(max-width:860px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.cases{grid-template-columns:1fr}}
+.guide{padding-top:18px;padding-bottom:32px}
+.goal{border-left:5px solid var(--accent);padding:4px 0 4px 18px;margin-bottom:18px}
+.goal small{color:var(--blue);font-weight:700}
+.goal h2{font-size:clamp(22px,2.6vw,28px);margin:2px 0 4px}
+.goal p{margin:0;color:var(--sub)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.num{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900}
+.step.key .num{background:#001F5C;box-shadow:0 0 0 3px var(--gold)}
+.step h3{font-size:19px;margin-bottom:8px}
+.step h3 em{font-style:normal;font-size:12px;font-weight:700;color:#191F28;background:var(--gold);border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.step ul{margin:0 0 12px;padding-left:18px;color:var(--ink)}
+.say{background:var(--bg);border-radius:10px;padding:10px 14px}
+.say::before{content:'멘트';color:var(--blue);font-weight:700;margin-right:10px}
+.cnote{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--sky)}
+.cnote b{color:var(--blue);margin-right:8px}
+</style>
+<section class="wrap">
+<h2 class="gtitle">고객 케이스별 상담 순서</h2>
+<p class="gsub">고객의 선택에 맞는 케이스를 고르면, 고른 법인의 포인트가 단계마다 붙어요.</p>
+<div class="cases" id="cases"></div>
+</section>
+<main class="wrap guide" id="guide" aria-live="polite"></main>
+
+<style>
+.cardsec{padding-top:8px;padding-bottom:56px}
+.cardsec>h2{font-size:clamp(22px,2.6vw,28px);margin:8px 0 6px}
+.cardsec>p{color:var(--sub);margin:0 0 14px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 24px 24px}
+.fr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line);align-items:center}
+.fr:first-of-type{border-top:0}
+.fr>span,.fr>legend{font-size:15px;font-weight:700;color:var(--blue)}
+fieldset.fr{margin:0;border:0;border-top:1px solid var(--line);padding:16px 0;min-inline-size:0}
+fieldset.fr legend{float:left;width:150px;padding:0}
+.fr input[type=text],.fr input[type=tel],.fr input[type=number]{min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:17px;width:100%;max-width:360px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);cursor:pointer;background:var(--bg)}
+.opts input{width:20px;height:20px;accent-color:var(--navy);margin:0}
+.opts label:has(input:checked){border-color:var(--navy);background:var(--sky);font-weight:700}
+.etc{min-height:44px!important;max-width:240px!important}
+.fr textarea{width:100%;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 14px;font:inherit;font-size:16px;resize:vertical}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:14px 16px;background:var(--bg);border-radius:10px;font-size:15px;cursor:pointer}
+.agree input{width:20px;height:20px;margin-top:3px;accent-color:var(--navy)}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.cbtns button{min-height:48px;border-radius:10px;padding:0 20px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.cbtns .pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.cmsg{color:var(--blue);font-size:15px;min-height:1.5em;margin:10px 0 0}
+.cwarn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:12px 16px;margin-bottom:12px;font-weight:500;display:none}
+.cwarn.on{display:block}
+.logwrap{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.loghead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.loghead h3{font-size:18px}
+.loghead button{min-height:44px;border-radius:10px;padding:0 18px;cursor:pointer;border:0;background:var(--navy);color:#fff;font-weight:700}
+.loghead button:disabled{opacity:.45;cursor:default}
+.scroll{overflow-x:auto;margin-top:8px}
+.tbl{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tbl th{color:var(--sub);font-weight:500;font-size:13px}
+.tbl td.wrap2{white-space:normal;min-width:160px}
+.del{min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--sub);cursor:pointer;padding:0 10px;font-size:13px}
+.del.sure{background:var(--warn);border-color:var(--warn);color:#fff}
+@media(max-width:700px){.fr{grid-template-columns:1fr;gap:8px}fieldset.fr legend{float:none;width:auto;margin-bottom:8px}}
+</style>
+<section class="wrap cardsec" aria-labelledby="cardT">
+<h2 id="cardT">상담카드</h2>
+<p>상담 시 작성 부탁드립니다.</p>
+<div class="cwarn" id="cwarn"></div>
+<form class="form" id="cardForm" autocomplete="off">
+<label class="fr"><span>이름</span><input type="text" id="cName" placeholder="홍길동"></label>
+<label class="fr"><span>연락처</span><input type="tel" id="cTel" placeholder="010-0000-0000" inputmode="tel"></label>
+<fieldset class="fr"><legend>연령</legend><div class="opts"><label><input type="radio" name="age" value="10대">10대</label><label><input type="radio" name="age" value="20대">20대</label><label><input type="radio" name="age" value="30대">30대</label><label><input type="radio" name="age" value="40대">40대</label><label><input type="radio" name="age" value="50대">50대</label><label><input type="radio" name="age" value="60대">60대</label><label><input type="radio" name="age" value="70대">70대</label></div></fieldset>
+<fieldset class="fr"><legend>DC 가입 여부</legend><div class="opts">
+<label><input type="radio" name="dc" value="가입">가입</label><label><input type="radio" name="dc" value="미가입">미가입</label><label><input type="radio" name="dc" value="모름">모름</label></div></fieldset>
+<fieldset class="fr"><legend>IRP 계좌 보유 여부</legend><div class="opts">
+<label><input type="radio" name="irp" value="한투 IRP 보유">한투 IRP</label><label><input type="radio" name="irp" value="타금융사 IRP 보유">타금융사 IRP 보유</label><label><input type="radio" name="irp" value="미보유">미보유</label><label><input type="radio" name="irp" value="모름">모름</label></div></fieldset>
+<fieldset class="fr"><legend>관심 주제</legend><div class="opts">
+<label><input type="checkbox" name="topic" value="세제혜택">세제혜택</label><label><input type="checkbox" name="topic" value="ETF·펀드 운용">ETF·펀드 운용</label><label><input type="checkbox" name="topic" value="금융상품">금융상품</label><label><input type="checkbox" name="topic" value="연금 및 은퇴설계">연금 및 은퇴설계</label><label><input type="checkbox" name="topic" value="기타" id="cEtcChk">기타</label><input type="text" class="etc" id="cEtc" placeholder="기타 직접 입력" aria-label="기타 관심 주제" disabled></div></fieldset>
+<label class="fr"><span>비고 <small style="font-weight:500;color:var(--sub)">(직원이 기재)</small></span><textarea id="cMemo" rows="3" placeholder="상담 내용, 후속 연락 필요 여부 등"></textarea></label>
+<label class="agree"><input type="checkbox" id="cAgree"><span>고객이 상담 및 연락을 위한 개인정보(이름, 연락처, 연령) 수집·이용에 동의했어요.</span></label>
+<div class="cbtns"><button type="button" class="pri" id="cSave">저장</button><button type="button" id="cCopy">내용 복사</button><button type="button" id="cReset">새로 작성</button></div>
+<p class="cmsg" id="cMsg" aria-live="polite"></p>
+</form>
+<div class="logwrap">
+<div class="loghead"><h3>누적 상담카드 <span id="cCount">0</span>건</h3><button type="button" class="pri" id="cXlsx">엑셀로 받기</button></div>
+<p class="cmsg" id="cLogMsg" aria-live="polite">불러오는 중…</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>저장일시</th><th>법인</th><th>이름</th><th>연락처</th><th>연령</th><th>DC</th><th>IRP</th><th>관심 주제</th><th>비고</th><th></th></tr></thead><tbody id="cRows"></tbody></table></div>
+</div>
+</section>
+
+<style>
+.sec{padding-top:8px;padding-bottom:44px}
+.sec h2{font-size:clamp(20px,2.3vw,24px);margin-bottom:6px}
+.sec>p{color:var(--sub);margin:0 0 14px}
+.cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.col.on{border:2px solid var(--accent)}
+.col b{display:block;margin-bottom:8px;color:var(--blue);font-size:15px}
+.col ol{margin:0;padding-left:20px;font-size:15px}
+.common{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.common div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.common small{color:var(--sub)}
+.common p{margin:4px 0 0;font-weight:500}
+@media(max-width:860px){.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cmp,.common{grid-template-columns:1fr}}
+</style>
+<script>
+{
+const T=[30,25,20,15,10,5,1];
+const HDW=['부스에서는 계좌개설 서류를 받지 않음'];
+const HDK=['성과급 입금: 비연봉제·전문자격 보유자·생산직은 12월 말, 연봉제 사무직은 2월 중순 예정','임원: 현재 퇴직금제도, 경성DC 신청 시 혼합형 가입 후 성과급의 50~70% 납입 예정','DC 100%는 임금피크 외에는 열려 있지 않음. 그 밖의 문의에는 “회사가 내부적으로 검토 중인 것으로 안다” 정도로 답변','시장 하락이 걱정이면 원리금보장상품, 개인소장용 국채·회사채, ETF 분산을 함께 제안'];
+const HD=[
+ ['HD건설기계','건기계열',1377,[.5,null,.3,null,.2,null,.05],'',''],
+ ['HD현대사이트솔루션','건기계열',462,[.5,null,.3,null,.2,null,.05],'',''],
+ ['HD한국조선해양','조선계열',1225,[.3,null,.2,null,.1,null,.05],'','12/1부터 1주일'],
+ ['HD현대중공업','조선계열',734,[.7,.5,.3,.2,.1,null,.05],'','11/26 ~ 12/9'],
+ ['HD현대삼호','조선계열',3,[.5,.4,null,.3,null,null,.1],'','12월 초 ~ 둘째 주'],
+ ['HD현대마린솔루션','조선계열',494,[.5,null,.3,null,.2,null,.05],'','12/1 ~ 둘째 주'],
+ ['HD현대마린솔루션테크','조선계열',4,null,'일괄 20%',''],
+ ['HD현대마린엔진','조선계열','-',[.7,.5,null,.2,null,null,.05],'',''],
+ ['HD현대크랭크샤프트','조선계열','-',[.7,.5,null,.2,null,null,.05],'',''],
+ ['HD현대이엔티','조선계열','-',[.6,null,.4,null,.2,null,.1],'',''],
+ ['HD현대일렉트릭','직속 등',425,[.7,.5,null,.2,null,null,.05],'','11/30 ~ 12/6'],
+ ['HD현대로보틱스','직속 등',261,[.7,.5,null,.2,null,null,.05],'',''],
+ ['HD현대에너지솔루션','직속 등',98,null,'일괄 10%',''],
+ ['HD하이드로젠','직속 등',45,[.3,null,.2,null,.1,null,.05],'',''],
+ ['HD현대 (지주)','직속 등',36,[.7,.5,.4,.3,.2,.1,.05],'','11/30 ~ 12/11'],
+ ['아비커스','직속 등',1,null,'선정중',''],
+ ['씨마크서비스','직속 등','-',null,'미도입','']];
+const EV=['우수거래법인 감사이벤트: 연금저축 100만 원 납입 시 10만 원 모바일쿠폰 + 커피쿠폰 (리플릿 참고)','신규 가입 시 네이버페이·신세계·배민 중 택 1, 3만 원 모바일 상품권','경영성과급 DC 절세 시뮬레이션 활용'];
+const CO=[
+ {id:'hmc',g:'hmc',name:'현대차',grp:'현대자동차그룹',alias:'현대자동차',src:'본사 상담 공지 및 현대차 제도 전환 신청 안내 기준',
+  sys:['DC형 · 혼합형','혼합형이면 기존 DB 유지 가능 (1%만 DC 납입)'],
+  per:['11/30(월) ~ 12/10(목)','제도 변경과 운용사(14개 중 택 1) 선택을 함께 신청'],
+  mov:['내년부터 가능','기존 DC 가입자는 언번들 구조라 지금은 연금사 선택 불가'],
+  rate:'DC형은 성과급 적립 여부를 직접 선택, 혼합형은 성과급 적립 자동 적용. 혼합형 1%는 DB 전체 금액의 1%를 2월에 납입하고, 이후 정기부담금은 1/12의 1% 납입',
+  how:'HR라운지 > 보상 > 퇴직연금 제도 변경 신청 (웹·모바일)',hot:'1544-4632 (현대차 전용, 오전 7시 ~ 오후 8시)',
+  know:['기간 안에는 수시 변경 가능, 마지막 신청건이 최종 반영','DC형·혼합형으로 전환하면 DB형으로 다시 돌아갈 수 없음','DB 유지는 따로 신청할 필요 없음','성과급 적립은 도입 첫해, 이번 신청에서만 가능','경성DC 납입 재원은 9월 첫 지급분만 해당 (올해 첫 지급분 2천가량, 단일율 25% 계산 시 5백가량 전후)','임원은 경성DC 도입 미확정 (현재 직원만 확정)','운용사 상담부스: 11/24 ~ 12/8, 엔진2공장 2층 안전교육장'],
+  pts:EV,warn:['퇴직연금 관련 리플릿·책자·상담자료만 지참하고 배포 (특판 등 다른 상품 안내 금지)','사은품·홍보물 제공 금지, 위반 시 패널티가 강함']},
+ {id:'kia',g:'kia',name:'기아',grp:'현대자동차그룹',alias:'기아차 기아자동차',src:'본사 기아 상담 공지 기준',
+  sys:['DC형 · 혼합형','혼합형이면 기존 DB 유지 가능 (1%만 DC 납입)'],
+  per:['11/30 ~ 12/11',''],
+  mov:['내년부터 가능','기존 DC 가입자는 경성DC 신청 시 연금사업자 변경 현재 불가 (인사팀 시스템 미개발)'],
+  rate:'혼합형은 지금까지의 퇴직금(DB 전체 금액)의 1%가 2월에 적립되고, 이후 매년 1%씩 적립 (정기부담금은 1/12의 1%). “미래분만 1%”는 잘못된 안내',
+  how:'',hot:'1544-9156 (기아 전용, 오전 7시 ~ 오후 8시)',
+  know:['기존 DC 가입자의 연금사업자 변경이 가능해지면 본사 인사팀이 안내 예정','DB 누진제: 5·10·15·20년차마다 2·3·5·7씩 누진 (5년차는 30일 평균임금 × 7)','제도 전환 시 다시 1년차부터 계산 (5년째에 1년 부담금 × 3)'],
+  pts:EV,warn:['퇴직연금 관련 책자·홍보물·상담자료만 지참하고 배포 (특판 등 다른 상품 안내 금지)','사은품·홍보물 금지 (당사 로고 치약칫솔도 경고). 이미 경고가 쌓여 다음 위반 시 전 사업장 부스 설치 불가','사은품은 “엄격히 금지돼서 못 가져왔다”고 양해 구하기','연락처 등 개인정보 수집, 개별 연락 홍보 불가']},
+ ...HD.map((h,i)=>({id:'hd'+String(i+1).padStart(2,'0'),g:'hd',name:h[0],grp:'HD현대그룹 · '+h[1],alias:'HD현대 '+h[1],hd:h,
+  src:'HD현대그룹 상담부스 공지(11월) 및 계열사별 경영성과급 적립비율 표 기준',
+  sys:h[4]==='미도입'?['미도입','경성DC 제도를 도입하지 않음']:h[4]==='선정중'?['선정중','']:['혼합형','DC형은 임금피크제 대상자만 가능'],
+  per:h[5]?[h[5],'연금사 선택 공통 기한 12/9 (미신청 직원 12/11)']:['12/9까지','연금사 선택 공통 기한 (미신청 직원 12/11)'],
+  mov:null,
+  how:'회사 HR시스템',hot:'',
+  know:HDK,
+  pts:[],warn:HDW}))];
+const H={hmc:'현대차 전용 핫라인 1544-4632',kia:'기아 전용 핫라인 1544-9156'};
+const CASES=[
+ {id:'c1',tag:'CASE 1',name:'DB 유지 · 경성DC 미선택',hint:'혼합형 안내부터',goal:'혼합형으로 경성DC 선택 유도',one:'DB로도 경영성과급 DC를 선택할 수 있는 혼합형이 있다는 것부터 알려주는 게 핵심이에요.',
+  steps:[
+   {t:'혼합형 안내',key:1,b:['DB를 그대로 유지하면서도 경영성과급 DC 선택이 가능한 혼합형이 있음','DB를 포기하는 게 아니라는 점을 먼저 안심시키기'],s:'DB는 그대로 두시고도 경영성과급 DC를 선택하실 수 있는 혼합형이 있어요.',
+    n:{hmc:'혼합형은 1%만 DC로 납입하고 성과급 적립이 자동 적용돼요. DB 유지는 따로 신청할 필요가 없어서, 그냥 두면 경성DC 혜택을 놓쳐요.',kia:'1%는 “지금까지의 퇴직금 1%가 적립되고, 앞으로 매년 1%씩 적립”으로 정확히 안내하세요. 누진제 때문에 DB를 지키려는 분께 특히 좋아요.',hd:'임금피크제 대상자가 아니면 혼합형으로 참여해요. 성과급 중 근속연수별 적립비율만큼 DC로 들어가요 (위 「적립 기준」에 근속연수 입력).'}},
+   {t:'경성DC 혜택',b:['절세: 근로소득세 6~45% 대신 퇴직소득세 0~30%','4대보험료 절감: 월급 659만 원 이하 9.72%, 초과 4.97%','과세이연: 퇴직 때까지 세금 이연, 연금 수령 시 추가 감면'],s:'성과급을 DC로 넣으시면 세율이 낮아지고, 4대보험료도 줄고, 세금은 퇴직할 때까지 미뤄져요.',n:{hmc:'경성DC 납입 재원은 9월 첫 지급분만 해당 (올해 첫 지급분 2천가량, 단일율 25% 계산 시 5백가량 전후). 절세 시뮬레이션으로 숫자를 보여주세요.',kia:'절세 시뮬레이션으로 숫자를 보여주세요.',hd:'성과급 입금은 비연봉제·생산직 12월 말, 연봉제 사무직 2월 중순 예정이에요.'}},
+   {t:'중도인출 가능',b:['미적립 대응: 돈이 묶일까 걱정하는 고객','주택 구입 등 법정 사유가 있으면 중도인출 가능'],s:'혹시 집 살 계획이 있으신가요? 주택 구입 같은 사유면 중도인출도 가능해요.',n:{}},
+   {t:'당사 강점',b:['연금전문 PB와 퇴직연금 전문 모집인(FC)이 2:1로 매칭되어 밀착 관리','노후자산은 설계부터 인출할 때 절세 관리까지 전략이 필요','사업자(연금사)로 당사 선택 요청'],s:'저희는 연금전문 PB와 퇴직연금 전문 FC가 2:1로 붙어서 고객님을 밀착 관리해 드려요. 노후자산은 처음 설계할 때부터 나중에 인출할 때 절세까지 전략이 필요한데, 그 과정을 처음부터 끝까지 같이 챙겨드릴게요. 연금사는 저희로 해주세요.',n:{hmc:H.hmc+' (07~20시)와 우수거래법인 이벤트도 함께 안내.',kia:H.kia+' (07~20시)와 우수거래법인 이벤트도 함께 안내.',hd:'HD현대 계열사는 전용 핫라인이 없어요. 핫라인은 안내하지 말고 PB·FC 밀착 관리로 설명하세요. 연금사 선택 기한 12/9 (미신청 직원 12/11).'}},
+   {t:'포트폴리오 상담',b:['PB·FC에게 연결','DC 적립분 운용 계획 상담'],s:'DC로 들어가는 부분은 담당 PB가 운용까지 같이 봐드릴게요.',n:{hd:'시장 하락이 걱정이면 원리금보장상품, 개인소장용 국채·회사채, ETF 분산을 함께 제안하세요.'}}]},
+ {id:'c2',tag:'CASE 2',name:'DC인데 경성DC 미선택',hint:'중도인출로 미적립 대응',goal:'경성DC 선택 유도',one:'적립을 망설이는 이유(돈이 묶인다)부터 풀어주고, 그다음 혜택을 보여주는 순서예요.',
+  steps:[
+   {t:'중도인출 가능',b:['미적립 대응: 돈이 묶일까 걱정하는 고객','주택 구입 등 법정 사유가 있으면 중도인출 가능'],s:'혹시 집 살 계획이 있으신가요? 주택 구입 같은 사유면 중도인출도 가능해요.',key:1,n:{}},
+   {t:'경성DC 혜택',b:['절세: 근로소득세 6~45% 대신 퇴직소득세 0~30%','4대보험료 절감: 월급 659만 원 이하 9.72%, 초과 4.97%','과세이연: 퇴직 때까지 세금 이연, 연금 수령 시 추가 감면'],s:'성과급을 DC로 넣으시면 세율이 낮아지고, 4대보험료도 줄고, 세금은 퇴직할 때까지 미뤄져요.',n:{hmc:'경성DC 납입 재원은 9월 첫 지급분만 해당 (올해 첫 지급분 2천가량, 단일율 25% 계산 시 5백가량 전후). 절세 시뮬레이션으로 숫자를 보여주세요.',kia:'절세 시뮬레이션으로 숫자를 보여주세요.',hd:'성과급 입금은 비연봉제·생산직 12월 말, 연봉제 사무직 2월 중순 예정이에요.'}},
+   {t:'당사 강점',b:['연금전문 PB와 퇴직연금 전문 모집인(FC)이 2:1로 매칭되어 밀착 관리','노후자산은 설계부터 인출할 때 절세 관리까지 전략이 필요','사업자(연금사)로 당사 선택 요청'],s:'저희는 연금전문 PB와 퇴직연금 전문 FC가 2:1로 붙어서 고객님을 밀착 관리해 드려요. 노후자산은 처음 설계할 때부터 나중에 인출할 때 절세까지 전략이 필요한데, 그 과정을 처음부터 끝까지 같이 챙겨드릴게요. 연금사는 저희로 해주세요.',n:{hmc:H.hmc+' (07~20시)도 함께 안내. 기존 DC 가입자는 언번들 구조라 지금 연금사 선택 불가 → 내년 사업자 이전 때 당사로.',kia:H.kia+' (07~20시)도 함께 안내. 기존 DC 가입자는 지금 연금사업자 변경 불가 → 내년 사업자 이전 때 당사로.',hd:'HD현대는 DC형이 임금피크제 대상자만 가능해요. 대상자가 아니면 케이스 1·4(혼합형)로 안내하세요. 전용 핫라인은 없어요.'}},
+   {t:'포트폴리오 상담',b:['PB·FC에게 연결','DC 적립분 운용 계획 상담'],s:'DC로 들어가는 부분은 담당 PB가 운용까지 같이 봐드릴게요.',n:{hd:'시장 하락이 걱정이면 원리금보장상품, 개인소장용 국채·회사채, ETF 분산을 함께 제안하세요.'}}]},
+ {id:'c3',tag:'CASE 3',name:'DC로 경성DC 선택',hint:'당사 강점부터',goal:'당사를 사업자로 선택하도록',one:'이미 결정한 고객이에요. 당사 강점부터 보여주고, 신청 방법을 짚은 뒤 포트폴리오 상담으로 이어가요.',
+  steps:[
+   {t:'당사 강점',b:['연금전문 PB와 퇴직연금 전문 모집인(FC)이 2:1로 매칭되어 밀착 관리','노후자산은 설계부터 인출할 때 절세 관리까지 전략이 필요','사업자(연금사)로 당사 선택 요청'],s:'저희는 연금전문 PB와 퇴직연금 전문 FC가 2:1로 붙어서 고객님을 밀착 관리해 드려요. 노후자산은 처음 설계할 때부터 나중에 인출할 때 절세까지 전략이 필요한데, 그 과정을 처음부터 끝까지 같이 챙겨드릴게요. 연금사는 저희로 해주세요.',key:1,n:{hmc:H.hmc+' (07~20시)도 함께 안내. DB에서 DC로 전환하는 분은 14개 운용사 중 당사 선택 가능, 기존 DC 가입자는 내년 사업자 이전 때 당사로.',kia:H.kia+' (07~20시)도 함께 안내. 기존 DC 가입자는 지금 연금사업자 변경 불가 → 내년 사업자 이전 때 당사로.',hd:'HD현대 계열사는 전용 핫라인이 없어요. 핫라인은 안내하지 말고 PB·FC 밀착 관리로 설명하세요. 연금사 선택 기한 12/9 (미신청 직원 12/11).'}},
+   {t:'신청 방법',b:['신청 기간 안내','신청 방법 안내 (모르면 인사담당자 문의)'],s:'신청 기간만 놓치지 않으시면 돼요.',
+    n:{hmc:'11/30~12/10, HR라운지 > 보상 > 퇴직연금 제도 변경 신청. 기간 안에는 수시 변경 가능, 마지막 건 반영. 전환 후 DB 재전환 불가.',kia:'11/30~12/11까지 신청.',hd:'HD현대는 DC형이 임금피크제 대상자만 가능해요. 대상자가 아니면 혼합형(케이스 4)으로 안내하세요.'}},
+   {t:'포트폴리오 상담',b:['PB·FC에게 연결','DC 적립분 운용 계획 상담'],s:'DC로 들어가는 부분은 담당 PB가 운용까지 같이 봐드릴게요.',n:{hd:'시장 하락이 걱정이면 원리금보장상품, 개인소장용 국채·회사채, ETF 분산을 함께 제안하세요.'}}]},
+ {id:'c4',tag:'CASE 4',name:'혼합형으로 선택',hint:'당사 강점부터',goal:'포트폴리오 상담으로 연결',one:'당사 강점을 먼저 보여주고, DC 쪽이 어떻게 쌓이는지 설명한 뒤 운용 상담으로 이어가요.',
+  steps:[
+   {t:'당사 강점',b:['연금전문 PB와 퇴직연금 전문 모집인(FC)이 2:1로 매칭되어 밀착 관리','노후자산은 설계부터 인출할 때 절세 관리까지 전략이 필요','사업자(연금사)로 당사 선택 요청'],s:'저희는 연금전문 PB와 퇴직연금 전문 FC가 2:1로 붙어서 고객님을 밀착 관리해 드려요. 노후자산은 처음 설계할 때부터 나중에 인출할 때 절세까지 전략이 필요한데, 그 과정을 처음부터 끝까지 같이 챙겨드릴게요. 연금사는 저희로 해주세요.',n:{hmc:H.hmc+' (07~20시)와 우수거래법인 이벤트도 함께 안내.',kia:H.kia+' (07~20시)와 우수거래법인 이벤트도 함께 안내.',hd:'HD현대 계열사는 전용 핫라인이 없어요. 핫라인은 안내하지 말고 PB·FC 밀착 관리로 설명하세요. 연금사 선택 기한 12/9 (미신청 직원 12/11).'}},
+   {t:'DC 적립 구조 설명',key:1,b:['DC로 들어가는 부분이 어떻게 쌓이는지 설명','이 부분을 어떻게 운용하느냐가 중요'],s:'혼합형이시면 DC 쪽 적립분이 이렇게 쌓여요. 이 부분을 어떻게 굴릴지가 중요해요.',
+    n:{hmc:'DB 전체 금액의 1%를 2월에 납입, 이후 정기부담금은 1/12의 1% 납입. 성과급 적립 자동 적용.',kia:'지금까지의 퇴직금 1%가 2월에 적립되고, 이후 매년 1%씩 적립. “미래분만 1%”로 안내하지 않기.',hd:'고객 근속연수로 적립비율을 바로 확인해서 알려주세요 (위 「적립 기준」에 근속연수 입력).'}},
+   {t:'포트폴리오 상담',b:['PB·FC에게 연결','DC 적립분 운용 계획 상담'],s:'DC로 들어가는 부분은 담당 PB가 운용까지 같이 봐드릴게요.',n:{hd:'시장 하락이 걱정이면 원리금보장상품, 개인소장용 국채·회사채, ETF 분산을 함께 제안하세요.'}}]}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const li=a=>a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="muted">별도 안내 없음</p>';
+const pct=v=>Math.round(v*100)+'%';
+let cur='c1',cid='',yrs='';
+function rateOf(h,y){if(!h[3])return h[4]||'-';if(!(y>=1))return '';for(let i=0;i<T.length;i++)if(y>=T[i]&&h[3][i]!=null)return pct(h[3][i]);return '-'}
+function readHash(){try{const p=location.hash.slice(1).split('-');for(const x of p){if(CO.some(c=>c.id===x))cid=x;if(CASES.some(c=>c.id===x))cur=x}}catch(e){}}
+readHash();
+if(!cid){try{const v=localStorage.getItem('kis-dc-guide-co');if(CO.some(c=>c.id===v))cid=v}catch(e){}}
+function setHash(){try{history.replaceState(null,'','#'+(cid?cid+'-':'')+cur)}catch(e){}}
+
+function drawList(){
+ const q=$('q').value.replace(/\s/g,'');
+ if(!q){$('list').innerHTML='';return}
+ const rows=CO.filter(c=>(c.name+c.grp+c.alias).replace(/\s/g,'').includes(q));
+ $('list').innerHTML=rows.length?rows.map(c=>`<button type="button" class="co" data-id="${c.id}" aria-pressed="${c.id===cid}">${esc(c.name)}<small>${esc(c.g==='hd'?'HD현대':'현대차그룹')}</small></button>`).join(''):'<p class="none">맞는 법인이 없어요. 다른 이름으로 찾아보세요.</p>';
+}
+function rateRow(c){
+ if(!c.hd)return `<p>${esc(c.rate)}</p>`;
+ const h=c.hd;
+ if(!h[3])return `<p><b>${esc(h[4])}</b>${h[4].startsWith('일괄')?' (근속연수와 관계없이 같은 비율)':''}</p>`;
+ const r=rateOf(h,+yrs);
+ return `<p class="muted" style="margin-bottom:8px">성과급 중 DC로 적립되는 비율, 근속연수 구간별</p>
+ <div class="chips">${h[3].map((v,i)=>v==null?'':`<span class="chip">${T[i]}년 이상 <b>${pct(v)}</b></span>`).join('')}</div>
+ <div class="calc"><label for="yr">고객 근속연수</label><input id="yr" type="number" min="0" max="45" inputmode="numeric" placeholder="예: 12" value="${esc(yrs)}"><span class="rate" id="rate">적립비율<b>${r||'-'}</b></span></div>`;
+}
+function drawInfo(){
+ const c=CO.find(x=>x.id===cid);
+ if(!c){$('info').innerHTML='<div class="empty">위에서 법인 이름을 검색해 누르면, 가능한 제도와 선택 기간, DC 사업자 이전 시기부터 같은 양식으로 정리돼요. 고르기 전에는 아래 상담 순서를 공통 기준으로 보여줘요.</div>';return}
+ const key=[['가능한 제도',c.sys],['제도 · 연금사 선택 기간',c.per],['DC 사업자 이전',c.mov]].filter(k=>k[1]);
+ const rows=[['적립 기준',rateRow(c)],c.how?['신청 방법',`<p>${esc(c.how)}</p>`]:null,c.hot?['당사 핫라인',`<p>${esc(c.hot)}</p>`]:null,['상담 포인트',li([...c.pts,...c.know])]].filter(Boolean);
+ $('info').innerHTML=`<div class="co-head"><h2>${esc(c.name)}</h2><span>${esc(c.grp)}</span></div>
+ <div class="key" style="--n:${key.length}">${key.map(k=>`<div class="k"><small>${k[0]}</small><b>${esc(k[1][0])}</b>${k[1][1]?`<p>${esc(k[1][1])}</p>`:''}</div>`).join('')}</div>
+ <div class="rows">${rows.map(r=>`<div class="row"><h3>${r[0]}</h3><div>${r[1]}</div></div>`).join('')}<div class="row warn"><h3>상담 시 주의</h3><div>${li(c.warn)}</div></div></div>
+ <p class="src">${esc(c.src)}</p>`;
+}
+$('cases').innerHTML=CASES.map(c=>`<button type="button" class="case" data-id="${c.id}" aria-pressed="false"><small>${c.tag}</small><b>${esc(c.name)}</b><span></span></button>`).join('');
+function drawGuide(){
+ const co=CO.find(x=>x.id===cid);const g=co?co.g:'';
+ const off=co&&co.hd&&co.hd[4]==='미도입';
+ document.querySelectorAll('.case').forEach(b=>{const c=CASES.find(x=>x.id===b.dataset.id);b.setAttribute('aria-pressed',c.id===cur);const na=off||(g==='hd'&&(c.id==='c2'||c.id==='c3'));b.classList.toggle('na',na);b.querySelector('span').textContent=off?'경성DC 미도입':na?'HD현대는 임금피크제 대상자만':c.hint});
+ const C=CASES.find(c=>c.id===cur);
+ $('guide').innerHTML=`<div class="goal"><small>${co?esc(co.name)+' · ':''}${C.tag} · 목표: ${esc(C.goal)}</small><h2>${esc(C.name)}</h2><p>${esc(C.one)}</p></div>
+ <ol class="steps">${C.steps.map((s,i)=>{const n=g&&s.n&&s.n[g];return `<li class="step${s.key?' key':''}"><div class="num">${i+1}</div><div><h3>${esc(s.t)}${s.key?'<em>핵심</em>':''}</h3><ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="say">${esc(s.s)}</div>${n?`<div class="cnote"><b>${esc(co.name)}</b>${esc(n)}</div>`:''}</div></li>`}).join('')}</ol>`;
+}
+const FAQ=[
+ ['경영성과급 DC 신청 · 적립',[
+  ['어떻게 신청하나요?','사내 경영성과급 DC 제도 <span class="hl">신청기간에 신청한 뒤, 납입받을 금융기관을 선택</span>하면 돼요.',''],
+  ['적립을 꼭 해야 하나요?','<span class="hl">아니요.</span> 근로자가 직접 고르고 미적립도 선택할 수 있어요. 다만 <span class="hl">한 번 미적립을 고르면 나중에 마음대로 바꿀 수 없어요.</span>',''],
+  ['적립 비율을 더 높이거나 낮출 수 있나요?','<span class="hl">아니요.</span> 규약에 정해진 비율만 적용되고 개인이 바꿀 수 없어요.',''],
+  ['적립한 성과급은 언제 찾을 수 있나요?','<span class="hl">퇴직하거나 중도인출 사유가 생겼을 때</span> 찾을 수 있어요. 퇴직하면 IRP 계좌로 지급돼요.','']]],
+ ['제도 선택 · 변경',[
+  ['퇴직연금 제도를 선택한 후 변경할 수 있나요?','퇴직연금 유형은 <span class="hl">정해진 신청 기간에 변경할 수 있지만, DB형 → DC형, 혼합형 → DC형으로의 전환만 가능</span>합니다. 혼합형은 경영성과급 DC 적립을 전제로 운영되므로 최초 신청 시에만 선택할 수 있습니다.',''],
+  ['DC형 전환 후 DB형으로 전환이 가능한가요?','<span class="hl">아니요.</span> DC형에서 DB형으로의 재전환은 불가합니다. 전환 시 신중하게 고민 후 신청 부탁드립니다.',''],
+  ['경영성과급 DC 선택 후 추후 취소가 가능한가요?','<span class="hl">원칙적으로 불가합니다.</span> 최초 선택한 내용이 퇴직 시까지 적용됩니다.',''],
+  ['26년 신규입사자는 언제부터 제도를 선택할 수 있나요?','근속 기간이 <span class="hl">1년 이상</span>이어야 퇴직연금제도 가입 대상에 해당합니다. 1년 미만 근속자는 입사 후 1년이 지난 다음 신청 기간에 제도 선택이 가능합니다.',''],
+  ['입사한 지 1년이 안 됐어요','<span class="hl">입사 1년 시점</span>에 경영성과급 DC 적립 여부와 제도(DC 또는 혼합형)를 고를 수 있어요.','']]],
+ ['DC형 납입 · 운용',[
+  ['DC형으로 전환하면 퇴직금 납입은 어떻게 이루어지나요?','<span class="hl">연 1회, 임금총액의 1/12</span>을 회사가 근로자의 퇴직연금(DC) 계좌에 납입합니다.',''],
+  ['DC형으로 전환 시 장단점은 무엇인가요?','<b>장점</b> 근로자 개인이 운용할 수 있고, 수익이 나면 수익도 근로자에게 돌아갑니다.<br><b>단점</b> 손실이 날 수 있습니다 (원금 보전 불가).',''],
+  ['DC 운용사(금융사)를 변경할 수 있나요?','<span class="hl">가능합니다.</span> DC 운용사 변경은 인사팀을 통해 확인 부탁드립니다.','']]],
+ ['세금',[
+  ['DC형 · 경영성과급 DC의 경우 연말정산 세액공제가 가능한가요?','<span class="hl">아니요.</span> 회사가 부담금으로 납입하는 금액은 연말정산 세액공제 대상이 아닙니다.','직원 참고: 근로자 본인 추가납입 케이스는 안내하지 않음'],
+  ['퇴직연금 운용 시 비과세인가요? 언제 과세가 되나요?','퇴직연금 계좌 안에서 발생한 운용수익은 <span class="hl">운용 중에는 과세되지 않고</span>, 연금이나 퇴직금으로 실제 받을 때 과세됩니다.','']]]];
+function drawFaq(){
+ const q=$('fq').value.replace(/\s/g,'');let n=0,out='';
+ for(const [g,items] of FAQ){
+  const rows=items.map(it=>{n++;return [n,it]}).filter(([,it])=>!q||(it[0]+it[1]+it[2]).replace(/<[^>]+>/g,'').replace(/\s/g,'').includes(q));
+  if(rows.length)out+=`<p class="fgrp">${g}</p>`+rows.map(([i,it])=>`<details class="faq"${q?' open':''}><summary><b>Q${i}</b>${it[0]}</summary><div class="a"><p>${it[1]}</p>${it[2]?`<p class="note">${it[2]}</p>`:''}</div></details>`).join('');
+ }
+ $('faqList').innerHTML=out||'<p class="muted">맞는 질문이 없어요.</p>';
+}
+let lastFocus=null;
+function openFaq(){lastFocus=document.activeElement;$('ov').classList.add('open');drawFaq();$('fq').focus()}
+function closeFaq(){$('ov').classList.remove('open');if(lastFocus)lastFocus.focus()}
+$('faqOpen').addEventListener('click',openFaq);
+$('faqClose').addEventListener('click',closeFaq);
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeFaq()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('open'))closeFaq()});
+$('fq').addEventListener('input',drawFaq);
+
+function cardText(){
+ const co=CO.find(x=>x.id===cid);const v=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:'-'};
+ const t=[...document.querySelectorAll('input[name=topic]:checked')].map(e=>e.value==='기타'?('기타'+($('cEtc').value.trim()?'('+$('cEtc').value.trim()+')':'')):e.value);
+ const d=new Date();const ds=`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
+ return [`[상담카드] ${ds}${co?' · '+co.name:''}`,`이름: ${$('cName').value.trim()||'-'}`,`연락처: ${$('cTel').value.trim()||'-'}`,`연령: ${v('age')}`,`DC 가입 여부: ${v('dc')}`,`IRP 계좌: ${v('irp')}`,`관심 주제: ${t.join(', ')||'-'}`,`비고: ${$('cMemo').value.trim()||'-'}`,`개인정보 수집·이용 동의: ${$('cAgree').checked?'동의':'미동의'}`].join('\n');
+}
+$('cEtcChk').addEventListener('change',e=>{$('cEtc').disabled=!e.target.checked;if(e.target.checked)$('cEtc').focus();else $('cEtc').value=''});
+$('cCopy').addEventListener('click',async()=>{
+ if(!$('cAgree').checked){$('cMsg').textContent='개인정보 수집·이용 동의를 먼저 받아 주세요.';return}
+ if(!$('cName').value.trim()&&!$('cTel').value.trim()){$('cMsg').textContent='이름이나 연락처를 적어 주세요.';return}
+ try{await navigator.clipboard.writeText(cardText());$('cMsg').textContent='복사했어요.'}catch(e){$('cMsg').textContent='복사가 막혔어요. 내용을 직접 옮겨 적어 주세요.'}
+});
+$('cReset').addEventListener('click',()=>{$('cardForm').reset();$('cEtc').disabled=true;$('cMsg').textContent='비웠어요.'});
+function cardData(){
+ const co=CO.find(x=>x.id===cid);const v=n=>{const e=document.querySelector(`input[name=${n}]:checked`);return e?e.value:''};
+ const t=[...document.querySelectorAll('input[name=topic]:checked')].map(e=>e.value);
+ return {at:Date.now(),co:co?co.name:'',name:$('cName').value.trim(),tel:$('cTel').value.trim(),age:(document.querySelector('input[name=age]:checked')||{}).value||'',dc:v('dc'),irp:v('irp'),topics:t,etc:$('cEtc').value.trim(),memo:$('cMemo').value.trim(),agree:$('cAgree').checked};
+}
+let DB=null,rows=[],saving=false;
+const fmtAt=ms=>{const d=new Date(ms);const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const topicStr=r=>(r.topics||[]).map(x=>x==='기타'&&r.etc?`기타(${r.etc})`:x).join(', ');
+function drawRows(){
+ $('cCount').textContent=rows.length;$('cXlsx').disabled=!rows.length;
+ $('cRows').innerHTML=rows.slice(0,200).map(r=>`<tr data-id="${esc(r.id)}"><td>${esc(fmtAt(r.at))}</td><td>${esc(r.co||'-')}</td><td>${esc(r.name||'-')}</td><td>${esc(r.tel||'-')}</td><td>${esc(r.age||'-')}</td><td>${esc(r.dc||'-')}</td><td>${esc(r.irp||'-')}</td><td class="wrap2">${esc(topicStr(r)||'-')}</td><td class="wrap2">${esc(r.memo||'-')}</td><td><button type="button" class="del">삭제</button></td></tr>`).join('');
+}
+(async()=>{
+ const tm=setTimeout(()=>{if(!DB)$('cLogMsg').textContent='누적 목록을 아직 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'},10000);
+ try{DB=await claude.use('db')}catch(e){DB=null}
+ if(!DB){clearTimeout(tm);$('cLogMsg').textContent='이 화면에서는 저장 기능을 쓸 수 없어요. “내용 복사”로 옮겨 주세요.';$('cSave').disabled=true;$('cXlsx').disabled=true;return}
+ let first=true;
+ DB.collection('cards').orderBy('at','desc').onSnapshot(snap=>{
+  rows=snap.docs.map(d=>({id:d.id,...d.data()}));drawRows();
+  if(!snap.metadata.fromCache){clearTimeout(tm);$('cLogMsg').textContent=rows.length?'':'아직 저장한 상담카드가 없어요.'}
+ },err=>{clearTimeout(tm);$('cLogMsg').textContent='누적 목록은 이 페이지의 소유자와 편집자만 볼 수 있어요.'});
+})();
+$('cSave').addEventListener('click',async()=>{
+ if(saving)return;
+ if(!$('cAgree').checked){$('cMsg').textContent='개인정보 수집·이용 동의를 먼저 받아 주세요.';return}
+ if(!$('cName').value.trim()&&!$('cTel').value.trim()){$('cMsg').textContent='이름이나 연락처를 적어 주세요.';return}
+ if(!DB){$('cMsg').textContent='저장 기능을 쓸 수 없어요. “내용 복사”로 옮겨 주세요.';return}
+ saving=true;$('cSave').disabled=true;$('cMsg').textContent='저장 중…';
+ try{await DB.collection('cards').add(cardData());$('cardForm').reset();$('cEtc').disabled=true;$('cMsg').textContent='저장했어요. 다음 고객을 적으면 돼요.'}
+ catch(e){$('cMsg').textContent=e&&e.code==='quota_exceeded'?'저장 공간이 다 찼어요. 엑셀로 받은 뒤 오래된 카드를 지워 주세요.':e&&e.code==='invalid_argument'?'저장 권한이 없어요. 이 페이지의 편집자만 저장할 수 있어요.':'저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.'}
+ saving=false;$('cSave').disabled=false;
+});
+$('cRows').addEventListener('click',async e=>{
+ const b=e.target.closest('.del');if(!b)return;
+ if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='정말 삭제';setTimeout(()=>{b.classList.remove('sure');b.textContent='삭제'},4000);return}
+ const id=b.closest('tr').dataset.id;b.disabled=true;
+ try{await DB.collection('cards').doc(id).delete()}catch(err){b.disabled=false;$('cLogMsg').textContent='삭제하지 못했어요.'}
+});
+function loadXlsx(){return new Promise((res,rej)=>{if(window.XLSX)return res(window.XLSX);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=()=>res(window.XLSX);sc.onerror=rej;document.head.appendChild(sc)})}
+$('cXlsx').addEventListener('click',async()=>{
+ if(!rows.length)return;
+ $('cLogMsg').textContent='엑셀 만드는 중…';
+ try{
+  const dl=await claude.use('downloads');if(!dl){$('cLogMsg').textContent='이 화면에서는 파일을 받을 수 없어요. 브라우저에서 열어 주세요.';return}
+  const X=await loadXlsx();
+  const head=['저장일시','법인','이름','연락처','연령','DC 가입 여부','IRP 계좌 보유 여부','관심 주제','기타 관심 주제','비고','개인정보 동의'];
+  const data=[head,...rows.slice().reverse().map(r=>[fmtAt(r.at),r.co||'',r.name||'',r.tel||'',r.age||'',r.dc||'',r.irp||'',(r.topics||[]).join(', '),r.etc||'',r.memo||'',r.agree?'동의':'미동의'])];
+  const ws=X.utils.aoa_to_sheet(data);ws['!cols']=[18,16,10,15,6,12,18,30,16,40,12].map(w=>({wch:w}));
+  const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'상담카드');
+  const buf=X.write(wb,{type:'array',bookType:'xlsx'});
+  const d=new Date();const p=n=>String(n).padStart(2,'0');
+  await dl.save({filename:`상담카드_누적_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.xlsx`,data:buf});
+  $('cLogMsg').textContent=`${rows.length}건을 엑셀로 받았어요.`;
+ }catch(e){$('cLogMsg').textContent=e&&e.code==='declined'?'받기를 취소했어요.':'엑셀 파일을 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.'}
+});
+
+function cardWarn(){const co=CO.find(x=>x.id===cid);const w=$('cwarn');if(co&&co.g==='kia'){w.textContent='기아는 연락처 등 개인정보 수집과 개별 연락 홍보가 금지돼 있어요. 기아 고객에게는 상담카드를 받지 마세요.';w.classList.add('on')}else{w.textContent='';w.classList.remove('on')}}
+function draw(){drawList();drawInfo();drawGuide();cardWarn()}
+$('q').addEventListener('input',drawList);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('list').querySelector('.co');if(b)b.click()}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.co');if(!b)return;cid=b.dataset.id;yrs='';$('q').value='';try{localStorage.setItem('kis-dc-guide-co',cid)}catch(err){}setHash();draw()});
+$('cases').addEventListener('click',e=>{const b=e.target.closest('.case');if(!b)return;cur=b.dataset.id;setHash();drawGuide()});
+$('info').addEventListener('input',e=>{if(e.target.id!=='yr')return;yrs=e.target.value;const c=CO.find(x=>x.id===cid);const r=$('rate');if(c&&c.hd&&r)r.innerHTML='적립비율<b>'+esc(rateOf(c.hd,+yrs)||'-')+'</b>'});
+window.addEventListener('hashchange',()=>{readHash();draw()});
+draw();
+}
+</script>
+</body>
+</html>
